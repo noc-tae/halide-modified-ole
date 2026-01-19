@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: Kategorien
+permalink: /categories/
+---
+
+<section class="section">
+  <div class="container">
+    <h1>Ausstellungskategorien</h1>
+    <p class="lead">Entdecken Sie die vielfältigen Arbeiten in fünf unterschiedlichen Kategorien – jede zeigt einzigartige künstlerische Perspektiven und Ansätze.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% for category in categories %}
+      <article class="category-preview" style="margin-bottom: var(--space-xxl);" aria-labelledby="category-{{ category.slug }}">
+        <h2 id="category-{{ category.slug }}">
+          <a href="/categories/{{ category.slug }}/" style="text-decoration: none; color: inherit;">
+            {{ category.name }}
+          </a>
+        </h2>
+        <p>{{ category.description }}</p>
+
+        <div class="grid grid--3" style="margin-top: var(--space-md);">
+          {% set categoryImages = collections.images | filterByCategory(category.slug) | head(3) %}
+          {% for image in categoryImages %}
+            <a href="{{ image.url }}" class="image-grid__item">
+              <img src="{{ image.data.imagePath | getThumbnail }}" alt="{{ image.data.title }}" loading="lazy">
+              <div class="image-grid__caption">
+                {{ image.data.title }}
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+
+        <p style="margin-top: var(--space-md);">
+          <a href="/categories/{{ category.slug }}/" class="btn" aria-label="Alle Bilder in {{ category.name }} ansehen">
+            Alle {{ category.name }} ansehen →
+          </a>
+        </p>
+      </article>
+    {% endfor %}
+  </div>
+</section>

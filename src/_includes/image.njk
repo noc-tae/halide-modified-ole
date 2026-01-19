@@ -1,0 +1,98 @@
+---
+layout: base.njk
+---
+
+<article class="section">
+  <div class="container">
+    <nav aria-label="Breadcrumb" style="margin-bottom: var(--space-md);">
+      <a href="/categories/">← Kategorien</a>
+      <span aria-hidden="true"> / </span>
+      <a href="/categories/{{ category }}/">{{ category | replace("-", " ") | capitalize }}</a>
+    </nav>
+
+    <div class="image-detail">
+      <div class="image-detail__main">
+        <img
+          src="{{ imagePath }}"
+          alt="{{ title }}"
+          class="image-detail__img"
+        >
+      </div>
+
+      <aside class="image-detail__meta" aria-label="Bild-Metadaten">
+        <h1 class="image-detail__title">{{ title }}</h1>
+
+        <ul class="meta-list" role="list">
+          {% if artist %}
+            <li class="meta-list__item">
+              <span class="meta-list__label">Künstler:in</span>
+              <span class="meta-list__value">{{ artist }}</span>
+            </li>
+          {% endif %}
+
+          {% if year %}
+            <li class="meta-list__item">
+              <span class="meta-list__label">Jahr</span>
+              <span class="meta-list__value">{{ year }}</span>
+            </li>
+          {% endif %}
+
+          {% if medium %}
+            <li class="meta-list__item">
+              <span class="meta-list__label">Medium</span>
+              <span class="meta-list__value">{{ medium }}</span>
+            </li>
+          {% endif %}
+
+          {% if dimensions %}
+            <li class="meta-list__item">
+              <span class="meta-list__label">Abmessungen</span>
+              <span class="meta-list__value">{{ dimensions }}</span>
+            </li>
+          {% endif %}
+
+          {% if category %}
+            <li class="meta-list__item">
+              <span class="meta-list__label">Kategorie</span>
+              <span class="meta-list__value">
+                <a href="/categories/{{ category }}/">
+                  {{ category | replace("-", " ") | capitalize }}
+                </a>
+              </span>
+            </li>
+          {% endif %}
+
+          <li class="meta-list__item">
+            <span class="meta-list__label">Downloads</span>
+            <span class="meta-list__value">
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{{ imagePath }}" download>Original Bild (High-Res)</a>
+                {% if category %}
+                  <a href="/downloads/{{ category }}.zip" download>Gesamte Kategorie (ZIP)</a>
+                {% endif %}
+              </div>
+            </span>
+          </li>
+        </ul>
+
+        {% if description %}
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-border);">
+            <h2 style="font-size: var(--font-size-small); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-sm);">Beschreibung</h2>
+            <p style="font-size: var(--font-size-small);">{{ description }}</p>
+          </div>
+        {% endif %}
+
+        {% if tags %}
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-border);">
+            <h2 style="font-size: var(--font-size-small); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-sm);">Tags</h2>
+            <ul class="tag-list">
+              {% for tag in tags %}
+                <li><a href="/search/?tag={{ tag }}" class="tag">{{ tag }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,262 @@
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+        opacity var(--transition-speed-slower) var(--ease-out-expo),
+        transform var(--transition-speed-slower) var(--ease-out-expo);
+    will-change: opacity, transform;
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-children>* {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+        opacity 500ms var(--ease-out-expo),
+        transform 500ms var(--ease-out-expo);
+}
+
+.stagger-children.is-visible>*:nth-child(1) {
+    transition-delay: 50ms;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-children.is-visible>*:nth-child(2) {
+    transition-delay: 100ms;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-children.is-visible>*:nth-child(3) {
+    transition-delay: 150ms;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-children.is-visible>*:nth-child(4) {
+    transition-delay: 200ms;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-children.is-visible>*:nth-child(5) {
+    transition-delay: 250ms;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.hover-scale {
+    transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.02);
+}
+
+.animated-underline {
+    position: relative;
+    text-decoration: none;
+}
+
+.animated-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent-red);
+    transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+    width: 100%;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.pulse-hover:hover {
+    animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.section {
+    transition: opacity 0.3s ease;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-4px) rotate(0.3deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-4px) rotate(-0.3deg);
+    }
+}
+
+.hero__poster {
+    animation: gentleFloat 8s ease-in-out infinite;
+    will-change: transform;
+}
+
+.hero__poster:hover {
+    animation-play-state: paused;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+    );
+    transition: left 600ms var(--ease-out-cubic);
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes metaReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.image-detail__img {
+    opacity: 0;
+    transform: scale(0.98);
+    animation: imageReveal 600ms var(--ease-out-expo) 200ms forwards;
+}
+
+.image-detail__meta {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: metaReveal 500ms var(--ease-out-expo) 400ms forwards;
+}
+
+@keyframes pageLoad {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+main {
+    animation: pageLoad 400ms ease-out;
+}
+
+@media (max-width: 768px) {
+    .image-grid {
+        gap: var(--space-md);
+    }
+
+    .image-grid__item {
+        aspect-ratio: 4/3;
+    }
+
+    .image-grid__caption {
+        opacity: 1;
+        transform: none;
+    }
+}

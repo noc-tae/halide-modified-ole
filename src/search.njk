@@ -1,0 +1,133 @@
+---
+layout: base.njk
+title: Suche nach Tags
+permalink: /search/
+---
+
+<section class="section">
+  <div class="container">
+    <h1>Suche nach Tags</h1>
+    <p class="lead">Durchsuchen Sie Bilder nach Thema oder Motiv. Klicken Sie auf ein Tag, um die Ergebnisse zu filtern.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="tag-filter" role="region" aria-label="Tag-Filter">
+      <h2>Verfügbare Tags</h2>
+
+      {% set allTags = collections.images | getAllTags %}
+
+      {% if allTags.length > 0 %}
+        <ul class="tag-list" role="list" aria-label="Nach Tag filtern">
+          {% for tag in allTags %}
+            <li>
+              <button
+                class="tag"
+                data-tag="{{ tag }}"
+                onclick="filterByTag('{{ tag }}')"
+                aria-label="Bilder nach {{ tag }} filtern"
+              >
+                {{ tag }}
+              </button>
+            </li>
+          {% endfor %}
+          <li>
+            <button
+              class="tag"
+              onclick="clearFilter()"
+              aria-label="Alle Bilder anzeigen"
+            >
+              Filter löschen
+            </button>
+          </li>
+        </ul>
+      {% else %}
+        <p>Noch keine Tags verfügbar.</p>
+      {% endif %}
+    </div>
+
+    <div id="results" style="margin-top: var(--space-xl);">
+      <h2 id="results-heading">Alle Bilder</h2>
+
+      <div class="image-grid" id="image-grid">
+        {% for image in collections.images %}
+          {% if image.data.title and image.data.imagePath %}
+          <a
+            href="{{ image.url }}"
+            class="image-grid__item image-item"
+            data-tags="{{ image.data.tags | join(',') }}"
+          >
+            <img src="{{ image.data.imagePath | getThumbnail }}" alt="{{ image.data.title }}" loading="lazy">
+            <div class="image-grid__caption">
+              <strong>{{ image.data.title }}</strong>
+              {% if image.data.artist %}
+                <br><span style="font-weight: normal;">{{ image.data.artist }}</span>
+              {% endif %}
+            </div>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  let currentTag = null;
+
+  function filterByTag(tag) {
+    currentTag = tag;
+    const items = document.querySelectorAll('.image-item');
+    const heading = document.getElementById('results-heading');
+    const buttons = document.querySelectorAll('.tag');
+
+    heading.textContent = `Bilder mit Tag: ${tag}`;
+
+    buttons.forEach(btn => {
+      if (btn.getAttribute('data-tag') === tag) {
+        btn.classList.add('tag--active');
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        btn.classList.remove('tag--active');
+        btn.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    let visibleCount = 0;
+    items.forEach(item => {
+      const tags = item.getAttribute('data-tags').split(',');
+      if (tags.includes(tag)) {
+        item.style.display = 'block';
+        visibleCount++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    heading.textContent = `Bilder mit Tag: ${tag} (${visibleCount})`;
+  }
+
+  function clearFilter() {
+    currentTag = null;
+    const items = document.querySelectorAll('.image-item');
+    const heading = document.getElementById('results-heading');
+    const buttons = document.querySelectorAll('.tag');
+
+    heading.textContent = 'Alle Bilder';
+
+    buttons.forEach(btn => {
+      btn.classList.remove('tag--active');
+      btn.setAttribute('aria-pressed', 'false');
+    });
+
+    items.forEach(item => {
+      item.style.display = 'block';
+    });
+  }
+
+  document.querySelectorAll('.tag').forEach(btn => {
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('aria-pressed', 'false');
+  });
+</script>

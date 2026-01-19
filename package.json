@@ -1,38 +1,29 @@
 {
-  "name": "halide",
+  "name": "student-exhibition-site",
   "version": "1.0.0",
-  "type": "module",
-  "description": "Halide is a new, minimalist, responsive portfolio website designed for photographers and still image creators",
+  "description": "11ty site for student exhibition",
   "scripts": {
-    "build": "npx @11ty/eleventy",
-    "watch": "npx @11ty/eleventy --watch",
-    "serve": "npx @11ty/eleventy --serve",
-    "debug": "DEBUG=* npx @11ty/eleventy"
+    "start": "eleventy --serve",
+    "build": "NODE_ENV=production eleventy && npm run minify:css && npm run generate:thumbnails && npm run generate:zips",
+    "build:dev": "eleventy",
+    "minify:css": "node scripts/minify-css.js",
+    "generate:thumbnails": "node scripts/generate-thumbnails.js",
+    "generate:zips": "node scripts/generate-zips.js",
+    "clean": "rm -rf _site"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/danurbanowicz/halide"
-  },
-  "author": {
-    "name": "Dan Urbanowicz",
-    "email": "dan.urbanowicz@gmail.com",
-    "url": "https://github.com/danurbanowicz"
-  },
+  "keywords": [
+    "eleventy",
+    "11ty",
+    "exhibition",
+    "photography"
+  ],
+  "author": "",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/danurbanowicz/halide/issues"
-  },
-  "homepage": "https://github.com/danurbanowicz/halide",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "@11ty/eleventy-fetch": "^5.1.0",
-    "@11ty/eleventy-img": "^6.0.4",
+    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-img": "^4.0.2",
     "clean-css": "^5.3.3",
-    "dotenv": "^17.2.1",
-    "eleventy-plugin-helmet": "^0.2.2",
-    "html-minifier": "^4.0.0",
-    "js-yaml": "^4.1.0",
-    "markdown-it": "^14.1.0",
-    "uglify-js": "^3.19.3"
+    "html-minifier-terser": "^7.2.0",
+    "markdown-it": "^14.1.0"
   }
 }

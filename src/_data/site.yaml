@@ -1,0 +1,41 @@
+title: "Studierendenausstellung 2026"
+description: "Eine Präsentation herausragender studentischer Arbeiten aus dem Seminar für Bildende Kunst"
+url: "https://exhibition.university.edu"
+language: "de"
+imprintUrl: "https://university.edu/imprint"
+
+# Exhibition Info
+exhibition:
+  title: "Studierendenausstellung 2026"
+  subtitle: "Präsentation des Seminars für Bildende Kunst"
+  description: "Diese Ausstellung präsentiert die abschließenden Arbeiten aus unserem Seminar für Bildende Kunst und zeigt vielfältige Perspektiven und innovative Ansätze aufstrebender Künstler:innen. Die Sammlung umfasst mehrere Kategorien, die jeweils unterschiedliche Aspekte zeitgenössischer visueller Kultur und künstlerischer Praxis untersuchen."
+
+# About Content
+about:
+  title: "Über die Ausstellung"
+
+seminar:
+  title: "Über das Seminar"
+  description: "Das Seminar für Bildende Kunst ist ein intensives Programm, das talentierte Studierende zusammenbringt, um zeitgenössische künstlerische Praktiken zu erforschen. Durch kritischen Diskurs, praktische Workshops und kollaborative Projekte entwickeln die Teilnehmenden ihre eigene visuelle Sprache und setzen sich mit aktuellen Debatten in Kunst und Kultur auseinander."
+
+# Categories
+categories:
+  - slug: "category-a"
+    name: "Kategorie A"
+    description: "Erkundung von Themen der Identität und Repräsentation durch innovative visuelle Ansätze."
+
+  - slug: "category-b"
+    name: "Kategorie B"
+    description: "Experimentelle Arbeiten, die konventionelle Grenzen von Form und Medium herausfordern."
+
+  - slug: "category-c"
+    name: "Kategorie C"
+    description: "Studien zu Licht, Schatten und kompositorischer Dynamik."
+
+  - slug: "category-d"
+    name: "Kategorie D"
+    description: "Narrativ geprägte Arbeiten, die persönliche und kollektive Geschichten untersuchen."
+
+  - slug: "category-e"
+    name: "Kategorie E"
+    description: "Abstrakte Erkundungen von Farbe, Textur und räumlichen Beziehungen."

@@ -1,0 +1,50 @@
+---
+pagination:
+  data: categories
+  size: 1
+  alias: category
+permalink: /categories/{{ category.slug }}/
+layout: base.njk
+eleventyComputed:
+  title: "{{ category.name }}"
+---
+
+<section class="section">
+  <div class="container">
+    <nav aria-label="Breadcrumb" style="margin-bottom: var(--space-md);">
+      <a href="/#kategorien">← Zurück zur Übersicht</a>
+    </nav>
+
+    <h1>{{ category.name }}</h1>
+    <p class="lead">{{ category.description }}</p>
+    <p style="margin-top: var(--space-sm);">
+      <a href="/downloads/{{ category.slug }}.zip" class="btn" download>
+        📁 Alle Bilder als ZIP herunterladen
+      </a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% set categoryImages = collections.images | filterByCategory(category.slug) %}
+
+    {% if categoryImages.length > 0 %}
+      <div class="image-grid">
+        {% for image in categoryImages %}
+          <a href="{{ image.url }}" class="image-grid__item">
+            <img src="{{ image.data.imagePath | getThumbnail }}" alt="{{ image.data.title }}" loading="lazy">
+            <div class="image-grid__caption">
+              <strong>{{ image.data.title }}</strong>
+              {% if image.data.artist %}
+                <br><span style="font-weight: normal;">{{ image.data.artist }}</span>
+              {% endif %}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>In dieser Kategorie sind noch keine Bilder verfügbar.</p>
+    {% endif %}
+  </div>
+</section>
