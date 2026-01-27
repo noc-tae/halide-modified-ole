@@ -52,6 +52,7 @@ Bilder werden in Kategorien organisiert. Ein neues Bld könnt ihr einfach hinzuf
    tags: ["Tag1", "Tag2", "Natur"]
    imagePath: "/images/category-a/full/mein-bild.jpg"
    layout: image.njk
+   audioPath: "/audio/category-a/mein-audio.mp3"
    ---
    ```
 
@@ -59,12 +60,59 @@ Bilder werden in Kategorien organisiert. Ein neues Bld könnt ihr einfach hinzuf
    *   `category` muss genau mit dem Ordnernamen übereinstimmen.
    *   `imagePath` muss auf die Datei im `full`-Ordner zeigen.
 
+
+### 1c. Mehrere Bilder pro Seite
+
+Ihr könnt jetzt mehrere Bilder in einer Galerie-Ansicht auf einer Seite anzeigen:
+
+1. **Beschreibungsdatei erstellen:**
+   Erstellt wie gewohnt eine `.md` Datei, aber verwendet statt `imagePath` ein `images` Array:
+
+   ```yaml
+   ---
+   title: "Titel der Bilderserie"
+   artist: "Name des Künstlers"
+   year: "2024"
+   medium: "Fotografie"
+   description: "Eine Beschreibung der Serie."
+   category: "category-a"
+   tags: ["Serie", "Tag2"]
+   layout: image.njk
+   audioPath: "/audio/category-a/mein-audio.mp3"
+   images:
+     - path: "/images/category-a/full/bild1.jpg"
+       caption: "Beschreibung Bild 1"
+     - path: "/images/category-a/full/bild2.jpg"
+       caption: "Beschreibung Bild 2"
+     - path: "/images/category-a/full/bild3.jpg"
+       caption: "Beschreibung Bild 3"
+   ---
+   ```
+
+   **Hinweis:** Die `caption` ist optional. Wenn ihr sie weglasst, wird nur das Bild ohne Text angezeigt.
+
 ### 2. Kategorien bearbeiten
 
 Die Namen und Beschreibungen der Kategorien findet ihr in dieser Datei:
-`src/_data/categories.json`
+`src/_data/site.yaml`
 
-Ihr könnr dort Namen ändern oder neue Kategorien hinzufügen.
+Ihr könnt dort Namen ändern oder neue Kategorien hinzufügen.
+
+**Audio für Kategorien hinzufügen:**
+
+Ihr könnt jetzt auch Audio zu ganzen Kategorien hinzufügen, das auf der Kategorieseite abgespielt wird:
+
+1. **Audiodatei ablegen:**
+   `src/audio/category-a/kategorie-audio.mp3`
+
+2. **In `site.yaml` hinzufügen:**
+   ```yaml
+   categories:
+     - slug: "category-a"
+       name: "Kategorie A"
+       description: "Beschreibung..."
+       audioPath: "/audio/category-a/kategorie-audio.mp3"
+   ```
 
 ### 3. Allgemeine Texte ändern
 

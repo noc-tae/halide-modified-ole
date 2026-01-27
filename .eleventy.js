@@ -7,6 +7,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/fonts");
   eleventyConfig.addPassthroughCopy("src/images");
+  eleventyConfig.addPassthroughCopy("src/audio");
   eleventyConfig.addPassthroughCopy("src/downloads");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/.htaccess");
@@ -19,6 +20,14 @@ module.exports = function (eleventyConfig) {
     const filename = parts[parts.length - 1];
     const baseName = path.basename(filename, path.extname(filename));
     return `/img/thumbnails/${category}/${baseName}-thumb.webp`;
+  });
+
+  eleventyConfig.addFilter("getImageForThumbnail", function (imageData) {
+    // Handle both single image (imagePath) and multiple images (images array)
+    if (imageData.images && imageData.images.length > 0) {
+      return imageData.images[0].path;
+    }
+    return imageData.imagePath || '';
   });
 
   const markdownIt = require("markdown-it");

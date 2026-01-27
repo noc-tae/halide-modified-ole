@@ -12,11 +12,40 @@ layout: base.njk
 
     <div class="image-detail">
       <div class="image-detail__main">
-        <img
-          src="{{ imagePath }}"
-          alt="{{ title }}"
-          class="image-detail__img"
-        >
+        {% if images and images.length > 0 %}
+          {# Multiple images - display as gallery #}
+          <div class="image-gallery">
+            {% for img in images %}
+              <div class="image-gallery__item">
+                <img
+                  src="{{ img.path }}"
+                  alt="{{ img.caption or title }}"
+                  loading="lazy"
+                >
+                {% if img.caption %}
+                  <div class="image-gallery__caption">{{ img.caption }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% elif imagePath %}
+          {# Single image - original behavior #}
+          <img
+            src="{{ imagePath }}"
+            alt="{{ title }}"
+            class="image-detail__img"
+          >
+        {% endif %}
+
+        {% if audioPath %}
+        <div class="audio-player" style="margin-top: var(--space-md);">
+          <audio controls preload="metadata" style="width: 100%; max-width: 500px;">
+            <source src="{{ audioPath }}" type="audio/mpeg">
+            <source src="{{ audioPath | replace('.mp3', '.ogg') }}" type="audio/ogg">
+            Ihr Browser unterstützt das Audio-Element nicht.
+          </audio>
+        </div>
+        {% endif %}
       </div>
 
       <aside class="image-detail__meta" aria-label="Bild-Metadaten">
@@ -66,7 +95,15 @@ layout: base.njk
             <span class="meta-list__label">Downloads</span>
             <span class="meta-list__value">
               <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                <a href="{{ imagePath }}" download>Original Bild (High-Res)</a>
+                {% if images and images.length > 0 %}
+                  {% for img in images %}
+                    <a href="{{ img.path }}" download>
+                      {% if img.caption %}{{ img.caption }}{% else %}Bild {{ loop.index }}{% endif %} (High-Res)
+                    </a>
+                  {% endfor %}
+                {% elif imagePath %}
+                  <a href="{{ imagePath }}" download>Original Bild (High-Res)</a>
+                {% endif %}
                 {% if category %}
                   <a href="/downloads/{{ category }}.zip" download>Gesamte Kategorie (ZIP)</a>
                 {% endif %}

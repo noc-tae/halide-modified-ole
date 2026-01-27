@@ -17,6 +17,17 @@ eleventyComputed:
 
     <h1>{{ category.name }}</h1>
     <p class="lead">{{ category.description }}</p>
+
+    {% if category.audioPath %}
+    <div class="audio-player" style="margin-top: var(--space-md); margin-bottom: var(--space-md);">
+      <audio controls preload="metadata" style="width: 100%; max-width: 600px;">
+        <source src="{{ category.audioPath }}" type="audio/mpeg">
+        <source src="{{ category.audioPath | replace('.mp3', '.ogg') }}" type="audio/ogg">
+        Ihr Browser unterstützt das Audio-Element nicht.
+      </audio>
+    </div>
+    {% endif %}
+
     <p style="margin-top: var(--space-sm);">
       <a href="/downloads/{{ category.slug }}.zip" class="btn" download>
         📁 Alle Bilder als ZIP herunterladen
@@ -33,7 +44,7 @@ eleventyComputed:
       <div class="image-grid">
         {% for image in categoryImages %}
           <a href="{{ image.url }}" class="image-grid__item">
-            <img src="{{ image.data.imagePath | getThumbnail }}" alt="{{ image.data.title }}" loading="lazy">
+            <img src="{{ image.data | getImageForThumbnail | getThumbnail }}" alt="{{ image.data.title }}" loading="lazy">
             <div class="image-grid__caption">
               <strong>{{ image.data.title }}</strong>
               {% if image.data.artist %}

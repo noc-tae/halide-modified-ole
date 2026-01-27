@@ -23,19 +23,24 @@ categories:
   - slug: "category-a"
     name: "Kategorie A"
     description: "Erkundung von Themen der Identität und Repräsentation durch innovative visuelle Ansätze."
+    audioPath: ""
 
   - slug: "category-b"
     name: "Kategorie B"
     description: "Experimentelle Arbeiten, die konventionelle Grenzen von Form und Medium herausfordern."
+    audioPath: ""
 
   - slug: "category-c"
     name: "Kategorie C"
     description: "Studien zu Licht, Schatten und kompositorischer Dynamik."
+    audioPath: ""
 
   - slug: "category-d"
     name: "Kategorie D"
     description: "Narrativ geprägte Arbeiten, die persönliche und kollektive Geschichten untersuchen."
+    audioPath: ""
 
   - slug: "category-e"
     name: "Kategorie E"
     description: "Abstrakte Erkundungen von Farbe, Textur und räumlichen Beziehungen."
+    audioPath: ""
